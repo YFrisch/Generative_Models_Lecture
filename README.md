@@ -90,13 +90,13 @@ The runtimes can of course vary with hardware, PyTorch version, rendering, and w
 
 | # | Notebook | Typical full-run cost | Practical hardware | Checkpoint/data behavior |
 | ---: | --- | --- | --- | --- |
-| 01 | [Ring dataset](notebooks/01_dataset_ring_of_gaussians.ipynb) | Short | CPU | Samples and plots the mixture; no training or checkpoint. |
+| 01 | [Ring dataset](notebooks/01_dataset_ring_of_gaussians.ipynb) | Short | CPU | Samples and plots the mixture. No training or checkpoint. |
 | 02 | [VAE, ring](notebooks/02_vae_ring_of_gaussians.ipynb) | Short: usually under a few minutes | CPU is sufficient, GPU is optional | Trains in memory. No checkpoint. |
 | 03 | [Flow, ring](notebooks/03_normalizing_flow_ring_of_gaussians.ipynb) | Short: usually under a few minutes | CPU is sufficient, GPU is optional | Trains in memory. No checkpoint. |
 | 04 | [Autoregressive, ring](notebooks/04_autoregressive_ring_of_gaussians.ipynb) | Short: usually under a few minutes | CPU is sufficient, GPU is optional | Trains in memory. No checkpoint. |
 | 05 | [GAN, ring](notebooks/05_gan_ring_of_gaussians.ipynb) | Short: usually under a few minutes | CPU is sufficient, GPU is optional | Trains in memory. No checkpoint. |
 | 06 | [Diffusion, ring](notebooks/06_diffusion_ring_of_gaussians.ipynb) | Short: usually under a few minutes | CPU works. GPU improves the speed of reverse-process visualizations. | Trains in memory. No checkpoint. |
-| 07 | [MNIST dataset](notebooks/07_dataset_mnist.ipynb) | Short | CPU | Inspects cached digit images and pixel representations; no training or checkpoint. |
+| 07 | [MNIST dataset](notebooks/07_dataset_mnist.ipynb) | Short | CPU | Inspects cached digit images and pixel representations. No training or checkpoint. |
 | 08 | [VAE, MNIST](notebooks/08_vae_mnist.ipynb) | Moderate: on GPU about 1 minute | A GPU is recommended. CPU is feasible but slower. | Trains each full run and uses cached MNIST files. |
 | 09 | [Glow, MNIST](notebooks/09_normalizing_flow_mnist.ipynb) | Long if retrained, short when loading. | GPU is strongly recommended. Use CPU mainly for inspection. | The notebook defaults to `RUN_MODE="lecture"`, which loads a pretrained `glow_mnist.pt`. Use `RUN_MODE="full"` to retrain. |
 | 10 | [Image Transformer, MNIST](notebooks/10_autoregressive_mnist.ipynb) | Long if retrained. Sampling is sequential even with a pretrained model. | GPU is strongly recommended. Generation remains noticeably slower. | The notebook defaults to `RUN_MODE="lecture"`, which loads `image_transformer_mnist.pt`. Use `RUN_MODE="full"` to retrain. |
