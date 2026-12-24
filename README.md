@@ -108,17 +108,66 @@ The runtimes can of course vary with hardware, PyTorch version, rendering, and w
 
 ## Model families at a glance
 
-Below, “exact likelihood” means a normalized data likelihood that is directly tractable for the stated model, not merely a trainable surrogate or an estimate.
+How does each family generate a sample, and can it compute the sample’s likelihood directly?
 
-| Family | Typical training objective | Exact likelihood? | Training parallelism | Sampling parallelism | Reconstruction / inversion | Strengths | Common failure modes or costs |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| VAE | Maximize an ELBO: reconstruction log likelihood minus posterior-to-prior KL | No. The ELBO lower-bounds a usually intractable marginal likelihood. | Parallel across examples and latent dimensions | Parallel, usually one decoder pass | Fast approximate reconstruction through the encoder. No exact inversion | Stable training, useful latent representation, interpolation, fast sampling | Posterior collapse, prior/aggregate-posterior mismatch, over-smoothed samples under simple likelihoods |
-| Normalizing flow | Exact maximum likelihood via change of variables | Yes, for continuous data under the chosen dequantization/model assumptions | Parallel for coupling-based flows, subject to architecture | Parallel for coupling-based flows. One inverse pass through layers | Exact bijective inversion and reconstruction up to numerical precision | Exact density, latent access, controllable sampling temperature | Invertibility constrains architecture and dimensionality. Jacobian/memory costs. The likelihood may not track perception |
-| Autoregressive | Exact maximum likelihood from a product of conditionals | Yes, for the chosen ordering and output distribution | Teacher-forced likelihood terms can be evaluated in parallel, although causal computation is costly | Sequential over dimensions/tokens, but samples in a batch are parallel | No compact latent inverse by default. Supports likelihood scoring and prefix completion | Strong density estimation, simple normalized factorization, flexible conditionals | Slow generation, ordering dependence, exposure to early sampling errors, quadratic attention cost in Transformers |
-| GAN | Adversarial discriminator/critic and generator objectives | No | Parallel minibatch training, but alternating networks interact | Highly parallel. Usually one generator pass | No native inverse or reconstruction. Requires an added encoder or optimization | Sharp samples, fast generation, flexible implicit distributions | Mode dropping/collapse, unstable dynamics, difficult comparison, no likelihood-based coverage guarantee |
-| Diffusion | Denoising score/noise-prediction objective related to a variational bound | Not directly in the standard formulation, but bounds and specialized estimators exist | Parallel across examples and independently sampled noise levels | Parallel across a batch but sequential across denoising steps | Forward noising is known. Exact sample reconstruction/inversion is not native, while deterministic inversion methods are approximate/model-dependent | Stable objective, strong coverage and sample quality, flexible conditioning and guidance | Slow iterative sampling, high compute, schedule/solver sensitivity, guidance can reduce diversity or amplify artifacts |
+Click a family to expand for its training objective and practical trade-offs.
 
-Two important conclusions immediately follow from this table: First, architecture and scale can move the practical speed/quality trade-off within every family. Second, likelihood, perceptual quality, diversity, reconstruction, and controllability are different axes and no single column identifies a universal "winning" model family.
+<details>
+<summary> <b>Variational autoencoder (VAE)</b> — Decodes a latent draw in one pass. Its training objective gives a lower bound on log likelihood, not an exact value.</summary>
+
+- **Training:** Maximize the evidence lower bound (ELBO): expected reconstruction log likelihood minus the KL divergence from the approximate posterior to the prior. Examples and latent dimensions can be processed in parallel.
+- **Reconstruction or inversion:** Encoding and then decoding an input gives a fast, approximate reconstruction, not an exact inverse.
+- **Strengths:** Training is usually stable. The latent space supports interpolation, and sampling is fast.
+- **Common pitfalls:** The decoder may ignore the latent code (posterior collapse), or encoded data may not match the prior. Simple output distributions can produce overly smooth reconstructions.
+
+</details>
+<br>
+
+<details>
+<summary><b>Normalizing flow (NF)</b> — Transforms a noise draw through invertible layers. The continuous model has an exact density.</summary>
+
+- **Training:** Maximize the exact continuous-data likelihood using the change-of-variables formula. For dequantized images, that density describes the continuous representation, not the original discrete pixels.
+- **Reconstruction or inversion:** The same layers map data to noise and back, recovering the input up to numerical precision.
+- **Strengths:** Flows provide exact density scores and direct access to latent codes. Coupling layers process many dimensions in parallel during training and sampling, and sampling temperature is adjustable.
+- **Common pitfalls:** Invertibility constrains layer design and dimensionality. Jacobian calculations can be expensive in compute and memory, and high density need not mean high perceptual quality.
+
+</details>
+<br>
+
+<details>
+<summary><b>Autoregressive model (AM)</b> — Generates one value at a time. Multiplying the conditional probabilities or densities gives an exact likelihood.</summary>
+
+- **Training:** Maximize the sum of conditional log probabilities or log densities for a chosen ordering. With the true preceding values available during training, a causal Transformer can score all positions in parallel.
+- **Reconstruction or inversion:** There is no compact latent inverse by default. Instead, the model can score a complete example or generate a continuation from a prefix.
+- **Strengths:** Flexible conditional distributions give strong density estimates while keeping the joint distribution normalized.
+- **Common pitfalls:** Separate samples can be generated in parallel, but each must be built in order. Early errors can propagate, the ordering matters, and full self-attention has quadratic cost in sequence length.
+
+</details>
+<br>
+
+<details>
+<summary><b>Generative adversarial network (GAN)</b> — Turns noise into a sample in one generator pass. It does not provide an explicit likelihood.</summary>
+
+- **Training:** Alternate updates to a discriminator that distinguishes real from generated examples and a generator that tries to fool it. Each update processes a minibatch in parallel.
+- **Reconstruction or inversion:** The generator has no native inverse. Reconstructing an input requires an added encoder or a search for a suitable latent code.
+- **Strengths:** A single generator pass can produce a batch of sharp samples without specifying a data likelihood.
+- **Common pitfalls:** The two networks can destabilize each other. A generator can miss entire modes even when individual samples look convincing, and there is no likelihood score to check coverage.
+
+</details>
+<br>
+
+<details>
+<summary><b>Denoising Diffusion model (DDM)</b> — Denoises a noise draw over successive steps. Standard formulations do not directly provide an exact likelihood.</summary>
+
+- **Training:** Learn to denoise at independently sampled noise levels, so examples at different levels can train together. The noise-prediction objective is related to a variational bound; specialized likelihood estimators also exist.
+- **Reconstruction or inversion:** The forward noising process is known, but reversing it does not guarantee recovery of the original input. Deterministic inversion methods are approximate and model-dependent.
+- **Strengths:** A stable objective can yield both diverse and high-quality samples. Conditioning and guidance let the user steer generation.
+- **Common pitfalls:** Samples in a batch can be denoised in parallel, but each denoising step depends on the previous one. Cost and quality depend on the schedule and solver; strong guidance can reduce diversity or amplify artifacts.
+
+</details>
+<br>
+
+**Choosing a family:** Architecture and scale affect speed and quality within each family. Likelihood, perceptual quality, diversity, reconstruction, and control measure different things. Prioritize the ones your task needs.
 
 ## Data and checkpoint notes
 
