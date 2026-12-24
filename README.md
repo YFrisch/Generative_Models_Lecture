@@ -51,34 +51,38 @@ Run these commands within the repository root. Setting the Jupyter notebook dire
 
 To install only runtime dependencies, you can use `python -m pip install -e .`. PyTorch's default wheel is suitable for CPU use on supported platforms. For a particular CUDA runtime, you should first install the matching PyTorch build using the official [PyTorch selector](https://pytorch.org/get-started/locally/), then install this project with the above commands.
 
+The editable install also makes the [shared dataset and plotting package](src/genai_lecture/) available to the notebook kernel. Each introduction is a lesson, not a setup step: model notebooks load their own splits and explicitly select their [input transforms](src/genai_lecture/transforms.py).
+
 ## Recommended sequence
 
 Follow the numbered order on a first pass:
 
-1. [VAE on a ring of Gaussians](notebooks/01_vae_ring_of_gaussians.ipynb)
-2. [Normalizing flow on a ring of Gaussians](notebooks/02_normalizing_flow_ring_of_gaussians.ipynb)
-3. [Autoregressive density model on a ring of Gaussians](notebooks/03_autoregressive_ring_of_gaussians.ipynb)
-4. [GAN on a ring of Gaussians](notebooks/04_gan_ring_of_gaussians.ipynb)
-5. [Diffusion model on a ring of Gaussians](notebooks/05_diffusion_ring_of_gaussians.ipynb)
-6. [Convolutional VAE on MNIST](notebooks/06_vae_mnist.ipynb)
-7. [Multiscale Glow on MNIST](notebooks/07_normalizing_flow_mnist.ipynb)
-8. [Autoregressive image Transformer on MNIST](notebooks/08_autoregressive_mnist.ipynb)
-9. [Spectral-normalized ResNet GAN on MNIST](notebooks/09_gan_mnist.ipynb)
-10. [DDPM on MNIST](notebooks/10_diffusion_mnist.ipynb)
-11. [Diffusion samplers on MNIST](notebooks/11_diffusion_sampling_mnist.ipynb)
-12. [Conditional diffusion with classifier-free guidance](notebooks/12_diffusion_conditional_mnist.ipynb)
-13. [Compare generative models](notebooks/13_compare_generative_models.ipynb)
+1. [Meet the ring of Gaussians](notebooks/01_dataset_ring_of_gaussians.ipynb)
+2. [VAE on a ring of Gaussians](notebooks/02_vae_ring_of_gaussians.ipynb)
+3. [Normalizing flow on a ring of Gaussians](notebooks/03_normalizing_flow_ring_of_gaussians.ipynb)
+4. [Autoregressive density model on a ring of Gaussians](notebooks/04_autoregressive_ring_of_gaussians.ipynb)
+5. [GAN on a ring of Gaussians](notebooks/05_gan_ring_of_gaussians.ipynb)
+6. [Diffusion model on a ring of Gaussians](notebooks/06_diffusion_ring_of_gaussians.ipynb)
+7. [Meet MNIST](notebooks/07_dataset_mnist.ipynb)
+8. [Convolutional VAE on MNIST](notebooks/08_vae_mnist.ipynb)
+9. [Multiscale Glow on MNIST](notebooks/09_normalizing_flow_mnist.ipynb)
+10. [Autoregressive image Transformer on MNIST](notebooks/10_autoregressive_mnist.ipynb)
+11. [Spectral-normalized ResNet GAN on MNIST](notebooks/11_gan_mnist.ipynb)
+12. [DDPM on MNIST](notebooks/12_diffusion_mnist.ipynb)
+13. [Diffusion samplers on MNIST](notebooks/13_diffusion_sampling_mnist.ipynb)
+14. [Conditional diffusion with classifier-free guidance](notebooks/14_diffusion_conditional_mnist.ipynb)
+15. [Compare generative models](notebooks/15_compare_generative_models.ipynb)
 
-For a shorter conceptual path, complete notebooks 01 - 05, inspect the results in 06 - 12 from pretrained checkpoints, and finish with notebook 13. Notebook 11 depends on notebook 10's denoiser model, but notebook 12 uses a separate conditional checkpoint.
+For a shorter conceptual path, start with notebooks 01–06, inspect the MNIST data in 07 and the image models in 08–14, and finish with notebook 15. Notebook 13 uses notebook 12’s denoiser; notebook 14 uses a separate conditional checkpoint.
 
 ## Course map
 
 | Phase | Notebooks | Guiding questions | Main artifacts |
 | --- | --- | --- | --- |
-| Shared 2D laboratory | [01](notebooks/01_vae_ring_of_gaussians.ipynb), [02](notebooks/02_normalizing_flow_ring_of_gaussians.ipynb), [03](notebooks/03_autoregressive_ring_of_gaussians.ipynb), [04](notebooks/04_gan_ring_of_gaussians.ipynb), [05](notebooks/05_diffusion_ring_of_gaussians.ipynb) | What objective does each family optimize? What does it make easy or difficult? How does each model cover the eight RoG modes? | Density plots, latent geometry, decision surfaces, reverse trajectories, and shared sample diagnostics |
-| Scale to images | [06](notebooks/06_vae_mnist.ipynb), [07](notebooks/07_normalizing_flow_mnist.ipynb), [08](notebooks/08_autoregressive_mnist.ipynb), [09](notebooks/09_gan_mnist.ipynb), [10](notebooks/10_diffusion_mnist.ipynb) | Which ideas survive the transition to image data? Which architectural and computational trade-offs appear? | Convolutional VAE, Glow, causal image Transformer, ResNet GAN, and U-Net DDPM checkpoints |
-| Diffusion extensions | [11](notebooks/11_diffusion_sampling_mnist.ipynb), [12](notebooks/12_diffusion_conditional_mnist.ipynb) | How much does the sampler matter when the denoiser is fixed? How does guidance trade diversity for condition adherence? | DDPM/DDIM/DPM-Solver++ comparison and classifier-free guidance sweep |
-| Synthesis | [13](notebooks/13_compare_generative_models.ipynb) | How should model choice follow the task, constraints, and evaluation evidence? | Retrieval practice, comparison matrix, scenarios, metric critique, and your exit ticket |
+| Shared 2D laboratory | [01: dataset](notebooks/01_dataset_ring_of_gaussians.ipynb), [02](notebooks/02_vae_ring_of_gaussians.ipynb), [03](notebooks/03_normalizing_flow_ring_of_gaussians.ipynb), [04](notebooks/04_autoregressive_ring_of_gaussians.ipynb), [05](notebooks/05_gan_ring_of_gaussians.ipynb), [06](notebooks/06_diffusion_ring_of_gaussians.ipynb) | What objective does each family optimize? What does it make easy or difficult? How does each model cover the eight RoG modes? | Density plots, latent geometry, decision surfaces, reverse trajectories, and shared sample diagnostics |
+| Scale to images | [07: dataset](notebooks/07_dataset_mnist.ipynb), [08](notebooks/08_vae_mnist.ipynb), [09](notebooks/09_normalizing_flow_mnist.ipynb), [10](notebooks/10_autoregressive_mnist.ipynb), [11](notebooks/11_gan_mnist.ipynb), [12](notebooks/12_diffusion_mnist.ipynb) | Which ideas survive the transition to image data? Which architectural and computational trade-offs appear? | Convolutional VAE, Glow, causal image Transformer, ResNet GAN, and U-Net DDPM checkpoints |
+| Diffusion extensions | [13](notebooks/13_diffusion_sampling_mnist.ipynb), [14](notebooks/14_diffusion_conditional_mnist.ipynb) | How much does the sampler matter when the denoiser is fixed? How does guidance trade diversity for condition adherence? | DDPM/DDIM/DPM-Solver++ comparison and classifier-free guidance sweep |
+| Synthesis | [15](notebooks/15_compare_generative_models.ipynb) | How should model choice follow the task, constraints, and evaluation evidence? | Retrieval practice, comparison matrix, scenarios, metric critique, and your exit ticket |
 
 ## Runtime, hardware, and checkpoint guide
 
@@ -86,19 +90,21 @@ The runtimes can of course vary with hardware, PyTorch version, rendering, and w
 
 | # | Notebook | Typical full-run cost | Practical hardware | Checkpoint/data behavior |
 | ---: | --- | --- | --- | --- |
-| 01 | [VAE, ring](notebooks/01_vae_ring_of_gaussians.ipynb) | Short: usually under a few minutes | CPU is sufficient, GPU is optional | Trains in memory. No checkpoint. |
-| 02 | [Flow, ring](notebooks/02_normalizing_flow_ring_of_gaussians.ipynb) | Short: usually under a few minutes | CPU is sufficient, GPU is optional | Trains in memory. No checkpoint. |
-| 03 | [Autoregressive, ring](notebooks/03_autoregressive_ring_of_gaussians.ipynb) | Short: usually under a few minutes | CPU is sufficient, GPU is optional | Trains in memory. No checkpoint. |
-| 04 | [GAN, ring](notebooks/04_gan_ring_of_gaussians.ipynb) | Short: usually under a few minutes | CPU is sufficient, GPU is optional | Trains in memory. No checkpoint. |
-| 05 | [Diffusion, ring](notebooks/05_diffusion_ring_of_gaussians.ipynb) | Short: usually under a few minutes | CPU works. GPU improves the speed of reverse-process visualizations. | Trains in memory. No checkpoint. |
-| 06 | [VAE, MNIST](notebooks/06_vae_mnist.ipynb) | Moderate: on GPU about 1 minute | A GPU is recommended. CPU is feasible but slower. | Trains each full run and uses cached MNIST files. |
-| 07 | [Glow, MNIST](notebooks/07_normalizing_flow_mnist.ipynb) | Long if retrained, short when loading. | GPU is strongly recommended. Use CPU mainly for inspection. | The notebook defaults to `RUN_MODE="lecture"`, which loads a pretrained `glow_mnist.pt`. Use `RUN_MODE="full"` to retrain. |
-| 08 | [Image Transformer, MNIST](notebooks/08_autoregressive_mnist.ipynb) | Long if retrained. Sampling is sequential even with a pretrained model. | GPU is strongly recommended. Generation remains noticeably slower. | The notebook defaults to `RUN_MODE="lecture"`, which loads `image_transformer_mnist.pt`. Use `RUN_MODE="full"` to retrain. |
-| 09 | [ResNet GAN, MNIST](notebooks/09_gan_mnist.ipynb) | Long if retrained. One-pass sampling is fast. | A GPU is strongly recommended | The notebook defaults to `RUN_MODE="lecture"`, which loads `resnet_gan_mnist.pt`. Use `RUN_MODE="full"` to retrain. |
-| 10 | [DDPM, MNIST](notebooks/10_diffusion_mnist.ipynb) | Moderate/long due to iterative sampling | GPU is strongly recommended | Defaults to `RUN_MODE="lecture"`, which loads `ddpm_mnist.pt`. Use `RUN_MODE="full"` to retrain. |
-| 11 | [Diffusion sampling, MNIST](notebooks/11_diffusion_sampling_mnist.ipynb) | Moderate: no denoiser training, but multiple sampler sweeps. | GPU is recommended. CPU can be slow for the repeated reverse steps. | Requires `ddpm_mnist.pt`. Can use or create `mnist_evaluator.pt` |
-| 12 | [Conditional diffusion, MNIST](notebooks/12_diffusion_conditional_mnist.ipynb) | Moderate/long due to iterative sampling | A GPU is strongly recommended | Defaults to `RUN_MODE="lecture"`, which loads the separate conditional `ddpm_mnist_cfg.pt` checkpoint. Use `RUN_MODE="full"` to retrain. |
-| 13 | [Synthesis activity](notebooks/13_compare_generative_models.ipynb) | Only roughly 30 - 60 minutes of reading and discussion :) | Any machine. No accelerator is needed. | No data, checkpoint, training, or expensive execution. |
+| 01 | [Ring dataset](notebooks/01_dataset_ring_of_gaussians.ipynb) | Short | CPU | Samples and plots the mixture; no training or checkpoint. |
+| 02 | [VAE, ring](notebooks/02_vae_ring_of_gaussians.ipynb) | Short: usually under a few minutes | CPU is sufficient, GPU is optional | Trains in memory. No checkpoint. |
+| 03 | [Flow, ring](notebooks/03_normalizing_flow_ring_of_gaussians.ipynb) | Short: usually under a few minutes | CPU is sufficient, GPU is optional | Trains in memory. No checkpoint. |
+| 04 | [Autoregressive, ring](notebooks/04_autoregressive_ring_of_gaussians.ipynb) | Short: usually under a few minutes | CPU is sufficient, GPU is optional | Trains in memory. No checkpoint. |
+| 05 | [GAN, ring](notebooks/05_gan_ring_of_gaussians.ipynb) | Short: usually under a few minutes | CPU is sufficient, GPU is optional | Trains in memory. No checkpoint. |
+| 06 | [Diffusion, ring](notebooks/06_diffusion_ring_of_gaussians.ipynb) | Short: usually under a few minutes | CPU works. GPU improves the speed of reverse-process visualizations. | Trains in memory. No checkpoint. |
+| 07 | [MNIST dataset](notebooks/07_dataset_mnist.ipynb) | Short | CPU | Inspects cached digit images and pixel representations; no training or checkpoint. |
+| 08 | [VAE, MNIST](notebooks/08_vae_mnist.ipynb) | Moderate: on GPU about 1 minute | A GPU is recommended. CPU is feasible but slower. | Trains each full run and uses cached MNIST files. |
+| 09 | [Glow, MNIST](notebooks/09_normalizing_flow_mnist.ipynb) | Long if retrained, short when loading. | GPU is strongly recommended. Use CPU mainly for inspection. | The notebook defaults to `RUN_MODE="lecture"`, which loads a pretrained `glow_mnist.pt`. Use `RUN_MODE="full"` to retrain. |
+| 10 | [Image Transformer, MNIST](notebooks/10_autoregressive_mnist.ipynb) | Long if retrained. Sampling is sequential even with a pretrained model. | GPU is strongly recommended. Generation remains noticeably slower. | The notebook defaults to `RUN_MODE="lecture"`, which loads `image_transformer_mnist.pt`. Use `RUN_MODE="full"` to retrain. |
+| 11 | [ResNet GAN, MNIST](notebooks/11_gan_mnist.ipynb) | Long if retrained. One-pass sampling is fast. | A GPU is strongly recommended | The notebook defaults to `RUN_MODE="lecture"`, which loads `resnet_gan_mnist.pt`. Use `RUN_MODE="full"` to retrain. |
+| 12 | [DDPM, MNIST](notebooks/12_diffusion_mnist.ipynb) | Moderate/long due to iterative sampling | GPU is strongly recommended | Defaults to `RUN_MODE="lecture"`, which loads `ddpm_mnist.pt`. Use `RUN_MODE="full"` to retrain. |
+| 13 | [Diffusion sampling, MNIST](notebooks/13_diffusion_sampling_mnist.ipynb) | Moderate: no denoiser training, but multiple sampler sweeps. | GPU is recommended. CPU can be slow for the repeated reverse steps. | Requires `ddpm_mnist.pt`. Can use or create `mnist_evaluator.pt` |
+| 14 | [Conditional diffusion, MNIST](notebooks/14_diffusion_conditional_mnist.ipynb) | Moderate/long due to iterative sampling | A GPU is strongly recommended | Defaults to `RUN_MODE="lecture"`, which loads the separate conditional `ddpm_mnist_cfg.pt` checkpoint. Use `RUN_MODE="full"` to retrain. |
+| 15 | [Synthesis activity](notebooks/15_compare_generative_models.ipynb) | Only roughly 30 - 60 minutes of reading and discussion :) | Any machine. No accelerator is needed. | No data, checkpoint, training, or expensive execution. |
 
 ## Model families at a glance
 
@@ -118,8 +124,8 @@ Two important conclusions immediately follow from this table: First, architectur
 
 - The compressed MNIST IDX files are tracked under `notebooks/data/mnist/`. The MNIST notebooks can also download missing files from the public source using Python's standard library.
 - Teaching checkpoints are tracked under `notebooks/checkpoints/` so the computationally heavier MNIST notebooks can be demonstrated without retraining.
-- The checkpoint-aware notebooks 07 - 10 and 12 default to `RUN_MODE="lecture"`, which derives `TRAIN=False` and then loads the tracked full checkpoint. You can set `RUN_MODE="full"` for full training or `RUN_MODE="smoke"` for a low-cost pipeline check that trains and writes a separate smoke checkpoint.
-- Notebook 11 expects the unconditional checkpoint from notebook 10. Notebook 12 cannot reuse this checkpoint, because classifier-free guidance adds class embeddings and label dropout during training.
+- The checkpoint-aware notebooks 09–12 and 14 default to `RUN_MODE="lecture"`, which derives `TRAIN=False` and then loads the tracked full checkpoint. You can set `RUN_MODE="full"` for full training or `RUN_MODE="smoke"` for a low-cost pipeline check that trains and writes a separate smoke checkpoint.
+- Notebook 13 expects the unconditional checkpoint from notebook 12. Notebook 14 cannot reuse this checkpoint, because classifier-free guidance adds class embeddings and label dropout during training.
 - PyTorch checkpoints use pickle-based serialization. Load only checkpoints from a trusted source. The notebooks use device mapping so GPU-produced checkpoints can be restored on CPU, subject to available memory.
 - The checkpoints capture model states and training histories, but not a fully pinned OS or CUDA stack. Hence, minor numerical and visual differences across devices can be expected.
 - Further, the notebooks expose random seeds, but GPU kernels and library versions can still impact bit-for-bit reproducibility.
@@ -129,11 +135,12 @@ Two important conclusions immediately follow from this table: First, architectur
 The optional development dependencies provide some notebook parsing and execution utilities. You can run cheap structural checks from the repository root without training models, e.g.:
 
 ```bash
-python -m compileall -q .
+python -m compileall -q src tests
+python -m unittest discover -s tests
 python -c "import pathlib, nbformat; [nbformat.read(path, as_version=4) for path in pathlib.Path('notebooks').glob('*.ipynb')]"
 ```
 
-You should not use blanket “execute every notebook” validation in routine checks, since notebooks 07-12 may load large checkpoints, train for hours, or run many sampling steps. Validate expensive notebooks selectively and with their documented checkpoint settings.
+You should not use blanket “execute every notebook” validation in routine checks, since notebooks 09–14 may load large checkpoints, train for hours, or run many sampling steps. Validate expensive notebooks selectively and with their documented checkpoint settings.
 
 ## Contributing and license
 
